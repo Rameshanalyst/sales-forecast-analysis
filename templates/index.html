@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sales Forecast Dashboard</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📈 Sales Forecast Dashboard</h1>
+
+    <form action="/predict" method="post">
+
+        <input
+            type="number"
+            step="any"
+            name="tv"
+            placeholder="TV Advertisement Budget"
+            required>
+
+        <input
+            type="number"
+            step="any"
+            name="radio"
+            placeholder="Radio Advertisement Budget"
+            required>
+
+        <input
+            type="number"
+            step="any"
+            name="newspaper"
+            placeholder="Newspaper Advertisement Budget"
+            required>
+
+        <button type="submit">
+            Predict Sales
+        </button>
+
+    </form>
+
+    {% if prediction_text %}
+    <div class="result">
+        {{ prediction_text }}
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
